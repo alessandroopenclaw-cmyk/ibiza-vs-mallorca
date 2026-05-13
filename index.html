@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibiza vs Mallorca — Summer 2026 Comparison</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ibiza: #E8652B;
+  --ibiza-light: #FFF3ED;
+  --ibiza-mid: #F9DCC9;
+  --mallorca: #1A6B5A;
+  --mallorca-light: #EDF7F4;
+  --mallorca-mid: #C4E4DB;
+  --sand: #FAF6F1;
+  --ink: #1A1A1A;
+  --ink-soft: #555;
+  --ink-muted: #999;
+  --white: #fff;
+  --divider: #E8E2D9;
+  --shadow: 0 2px 20px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.08);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--ibiza-light) 0%, var(--sand) 40%, var(--sand) 60%, var(--mallorca-light) 100%);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 600px 400px at 15% 60%, rgba(232,101,43,0.12), transparent),
+    radial-gradient(ellipse 600px 400px at 85% 60%, rgba(26,107,90,0.12), transparent);
+}
+
+.hero-content { position: relative; z-index: 1; padding: 80px 24px 60px; }
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.hero h1 .ibiza-text { color: var(--ibiza); }
+.hero h1 .vs { font-style: italic; font-weight: 400; color: var(--ink-muted); font-size: 0.6em; vertical-align: middle; margin: 0 8px; }
+.hero h1 .mallorca-text { color: var(--mallorca); }
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  font-weight: 300;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.hero-meta {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.hero-meta span {
+  background: var(--white);
+  border: 1px solid var(--divider);
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ─── NAV TABS ─── */
+.nav-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,246,241,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--divider);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 4px;
+  padding: 10px 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  white-space: nowrap;
+  border: none;
+  background: none;
+  transition: all 0.2s;
+}
+.nav-tab:hover { background: var(--white); color: var(--ink); }
+.nav-tab.active { background: var(--ink); color: var(--white); }
+
+/* ─── LAYOUT ─── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+section { padding: 60px 0; }
+section + section { border-top: 1px solid var(--divider); }
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ─── SPLIT CARDS ─── */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .split { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--divider);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.card.ibiza::before { background: linear-gradient(90deg, var(--ibiza), #F4A261); }
+.card.mallorca::before { background: linear-gradient(90deg, var(--mallorca), #2EC4B6); }
+
+.card-island {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.card.ibiza .card-island { color: var(--ibiza); }
+.card.mallorca .card-island { color: var(--mallorca); }
+
+.card-location {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+/* ─── DATA ROWS ─── */
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+.data-row:last-child { border-bottom: none; }
+
+.data-label {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.data-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: right;
+}
+
+.data-value .highlight {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.data-value small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+/* ─── PRICE BADGE ─── */
+.price-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  background: var(--sand);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.price-badge .currency { font-size: 0.8rem; font-weight: 500; }
+.price-badge .amount { font-size: 1.3rem; font-weight: 700; }
+.price-badge .unit { font-size: 0.72rem; color: var(--ink-muted); font-family: 'DM Sans', sans-serif; }
+
+/* ─── HOTEL CARDS ─── */
+.hotel-item {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.hotel-item:last-child { border-bottom: none; }
+
+.hotel-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.hotel-stars {
+  font-size: 0.75rem;
+  color: #D4A853;
+  letter-spacing: 1px;
+}
+
+.hotel-desc {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin: 4px 0;
+  line-height: 1.5;
+}
+
+.hotel-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* ─── ACTIVITY LIST ─── */
+.activity-list { list-style: none; counter-reset: act; }
+
+.activity-list li {
+  counter-increment: act;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.activity-list li:last-child { border-bottom: none; }
+
+.activity-list li::before {
+  content: counter(act);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.card.ibiza .activity-list li::before { background: var(--ibiza-light); color: var(--ibiza); }
+.card.mallorca .activity-list li::before { background: var(--mallorca-light); color: var(--mallorca); }
+
+.activity-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 2px;
+}
+
+.activity-desc {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* ─── AREA CARDS ─── */
+.area-card {
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.card.ibiza .area-card { background: var(--ibiza-light); }
+.card.mallorca .area-card { background: var(--mallorca-light); }
+
+.area-card:last-child { margin-bottom: 0; }
+
+.area-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.area-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-bottom: 8px;
+}
+
+.card.ibiza .area-tag { background: rgba(232,101,43,0.15); color: var(--ibiza); }
+.card.mallorca .area-tag { background: rgba(26,107,90,0.15); color: var(--mallorca); }
+
+.area-desc {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* ─── PROS & CONS ─── */
+.proscons-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.proscon-item {
+  display: flex;
+  gap: 10px;
+  align-items: start;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.proscon-item.pro { background: rgba(46,196,178,0.08); }
+.proscon-item.con { background: rgba(220,80,60,0.06); }
+
+.proscon-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.pro .proscon-icon { background: #2EC4B6; color: white; }
+.con .proscon-icon { background: #DC503C; color: white; }
+
+/* ─── TOTAL COST TABLE ─── */
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cost-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  text-align: left;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--divider);
+}
+
+.cost-table th:nth-child(2),
+.cost-table th:nth-child(3) { text-align: right; }
+
+.cost-table td {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  font-size: 0.9rem;
+}
+
+.cost-table td:nth-child(2),
+.cost-table td:nth-child(3) {
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+.cost-table tr.total td {
+  font-weight: 700;
+  font-size: 1rem;
+  border-top: 2px solid var(--ink);
+  border-bottom: none;
+  padding-top: 16px;
+}
+
+.cost-table .ibiza-col { color: var(--ibiza); }
+.cost-table .mallorca-col { color: var(--mallorca); }
+
+/* ─── VERDICT ─── */
+.verdict-card {
+  background: linear-gradient(135deg, var(--ibiza-light) 0%, var(--white) 40%, var(--white) 60%, var(--mallorca-light) 100%);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  padding: 48px 40px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.verdict-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+
+.verdict-card p {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--divider);
+}
+
+footer a { color: var(--ink-soft); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card, .verdict-card, .cost-card {
+  animation: fadeUp 0.5s ease both;
+}
+
+.split .card:nth-child(2) { animation-delay: 0.1s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>
+      <span class="ibiza-text">Ibiza</span>
+      <span class="vs">vs</span>
+      <span class="mallorca-text">Mallorca</span>
+    </h1>
+    <p class="hero-sub">Summer 2026 vacation comparison for two — beaches, culture & evening vibes without the party scene.</p>
+    <div class="hero-meta">
+      <span>&#9992; Jul 18 – Aug 2, 2026</span>
+      <span>&#128101; 2 travellers</span>
+      <span>&#128176; 1–2k CHF pp</span>
+      <span>&#127467;&#127469; From Zurich</span>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="nav-sticky">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="scrollToSection('flights')">Flights</button>
+    <button class="nav-tab" onclick="scrollToSection('hotels')">Hotels</button>
+    <button class="nav-tab" onclick="scrollToSection('cars')">Rental Cars</button>
+    <button class="nav-tab" onclick="scrollToSection('cost')">Total Cost</button>
+    <button class="nav-tab" onclick="scrollToSection('activities')">Activities</button>
+    <button class="nav-tab" onclick="scrollToSection('areas')">Where to Stay</button>
+    <button class="nav-tab" onclick="scrollToSection('proscons')">Pros & Cons</button>
+    <button class="nav-tab" onclick="scrollToSection('verdict')">Verdict</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 1: FLIGHTS -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="flights">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">01 / Flights</p>
+      <h2 class="section-title">Direct flights from Zurich</h2>
+    </div>
+    <div class="split">
+
+      <!-- IBIZA -->
+      <div class="card ibiza">
+        <div class="card-island">Ibiza (IBZ)</div>
+        <div class="card-location">~2 h direct flight</div>
+
+        <div class="data-row">
+          <span class="data-label">SWISS</span>
+          <span class="data-value">
+            <span class="highlight">CHF 180–280</span>
+            <small>round trip · 7 flights/week</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Edelweiss</span>
+          <span class="data-value">
+            <span class="highlight">CHF 170–260</span>
+            <small>round trip · seasonal direct</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Vueling</span>
+          <span class="data-value">
+            <span class="highlight">CHF 140–220</span>
+            <small>round trip · budget carrier</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Condor</span>
+          <span class="data-value">
+            <span class="highlight">CHF 160–240</span>
+            <small>round trip · seasonal</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">easyJet</span>
+          <span class="data-value" style="color:var(--ink-muted);">
+            No direct route
+            <small>not available ZRH–IBZ</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Eurowings</span>
+          <span class="data-value">
+            <span class="highlight">CHF 150–230</span>
+            <small>round trip · seasonal</small>
+          </span>
+        </div>
+
+        <div style="margin-top:16px; padding:14px; background:var(--ibiza-light); border-radius:var(--radius-sm); font-size:0.82rem; color:var(--ink-soft);">
+          <strong>Tip:</strong> July is peak season — book early. Best prices found on SWISS/Edelweiss around CHF 170–200 RT when booked 2+ months ahead.
+        </div>
+      </div>
+
+      <!-- MALLORCA -->
+      <div class="card mallorca">
+        <div class="card-island">Palma de Mallorca (PMI)</div>
+        <div class="card-location">~1 h 50 min direct flight</div>
+
+        <div class="data-row">
+          <span class="data-label">SWISS</span>
+          <span class="data-value">
+            <span class="highlight">CHF 160–250</span>
+            <small>round trip · 25+ flights/week</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Edelweiss</span>
+          <span class="data-value">
+            <span class="highlight">CHF 150–230</span>
+            <small>round trip · high frequency</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">easyJet</span>
+          <span class="data-value">
+            <span class="highlight">CHF 100–180</span>
+            <small>round trip · 7 flights/week</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Eurowings</span>
+          <span class="data-value">
+            <span class="highlight">CHF 110–200</span>
+            <small>round trip · 7 flights/week</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Vueling</span>
+          <span class="data-value">
+            <span class="highlight">CHF 120–200</span>
+            <small>round trip · 7 flights/week</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Condor</span>
+          <span class="data-value">
+            <span class="highlight">CHF 130–210</span>
+            <small>round trip · 7 flights/week</small>
+          </span>
+        </div>
+
+        <div style="margin-top:16px; padding:14px; background:var(--mallorca-light); border-radius:var(--radius-sm); font-size:0.82rem; color:var(--ink-soft);">
+          <strong>Tip:</strong> Much higher flight frequency to PMI = more flexibility and lower prices. easyJet often cheapest at CHF 100–140 RT booked early.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 2: HOTELS -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="hotels">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">02 / Hotels</p>
+      <h2 class="section-title">Hotels with pool</h2>
+    </div>
+    <div class="split">
+
+      <!-- IBIZA -->
+      <div class="card ibiza">
+        <div class="card-island">Santa Eulalia / Ibiza Town</div>
+        <div class="card-location">Not the party zone — sophisticated & relaxed</div>
+
+        <div class="hotel-item">
+          <div class="hotel-name">Iberostar Selection Santa Eulalia</div>
+          <div class="hotel-stars">&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="hotel-desc">Adults-only beachfront resort with two pools (adults + rooftop infinity), spa, and Star Prestige premium area. Right on S'Argamassa beach, 5 min drive to Santa Eulalia town.</div>
+          <div class="hotel-price" style="color:var(--ibiza);">~CHF 240–280 /night</div>
+        </div>
+
+        <div class="hotel-item">
+          <div class="hotel-name">Grupotel Santa Eularia & Spa</div>
+          <div class="hotel-stars">&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="hotel-desc">Central location in Santa Eulalia with large pool, spa, and walking distance to the promenade and "Restaurant Street". Great value for 4 stars.</div>
+          <div class="hotel-price" style="color:var(--ibiza);">~CHF 170–220 /night</div>
+        </div>
+
+        <div class="hotel-item">
+          <div class="hotel-name">Leonardo Royal Ibiza Santa Eulalia</div>
+          <div class="hotel-stars">&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="hotel-desc">360 rooms on Es Canar beach with large pool and kids' area. Modern, well-equipped. Short drive or bus to Santa Eulalia center.</div>
+          <div class="hotel-price" style="color:var(--ibiza);">~CHF 150–200 /night</div>
+        </div>
+
+        <div class="hotel-item">
+          <div class="hotel-name">Invisa Hotel La Cala</div>
+          <div class="hotel-stars">&#9733;&#9733;&#9733;</div>
+          <div class="hotel-desc">Great-value 3-star close to Santa Eulalia beach. Pool, playground, entertainment. Perfect budget option with walkable location.</div>
+          <div class="hotel-price" style="color:var(--ibiza);">~CHF 110–150 /night</div>
+        </div>
+
+        <div style="margin-top:16px; padding:14px; background:var(--ibiza-light); border-radius:var(--radius-sm); font-size:0.82rem; color:var(--ink-soft);">
+          <strong>Estimated 10 nights:</strong> CHF 1,100–2,500 depending on hotel choice. Budget pick: Invisa La Cala (~CHF 1,200 total). Mid-range: Grupotel (~CHF 1,900).
+        </div>
+      </div>
+
+      <!-- MALLORCA -->
+      <div class="card mallorca">
+        <div class="card-island">Palma & surroundings</div>
+        <div class="card-location">City vibes, promenade walks, Old Town charm</div>
+
+        <div class="hotel-item">
+          <div class="hotel-name">Hotel Nakar</div>
+          <div class="hotel-stars">&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="hotel-desc">Rooftop pool with panoramic views over Palma's cathedral and bay. Restaurant "Cuit" on 8th floor. Central Old Town location, walkable to everything.</div>
+          <div class="hotel-price" style="color:var(--mallorca);">~CHF 200–260 /night</div>
+        </div>
+
+        <div class="hotel-item">
+          <div class="hotel-name">JS Palma Stay</div>
+          <div class="hotel-stars">&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="hotel-desc">Adults-only urban hotel with rooftop pool, rated 8.8/10. Modern rooms, central Palma location near shops and restaurants. Great value.</div>
+          <div class="hotel-price" style="color:var(--mallorca);">~CHF 160–220 /night</div>
+        </div>
+
+        <div class="hotel-item">
+          <div class="hotel-name">HM Jaime III</div>
+          <div class="hotel-stars">&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="hotel-desc">On Palma's main shopping avenue with rooftop pool and bar. Walking distance to La Lonja and harbour. Solid mid-range choice.</div>
+          <div class="hotel-price" style="color:var(--mallorca);">~CHF 140–190 /night</div>
+        </div>
+
+        <div class="hotel-item">
+          <div class="hotel-name">Tent Capi Playa (Playa de Palma)</div>
+          <div class="hotel-stars">&#9733;&#9733;&#9733;</div>
+          <div class="hotel-desc">Budget beachfront option in Playa de Palma with outdoor pool. 15 min from Palma center by bus. Beach at doorstep.</div>
+          <div class="hotel-price" style="color:var(--mallorca);">~CHF 80–130 /night</div>
+        </div>
+
+        <div style="margin-top:16px; padding:14px; background:var(--mallorca-light); border-radius:var(--radius-sm); font-size:0.82rem; color:var(--ink-soft);">
+          <strong>Estimated 10 nights:</strong> CHF 800–2,200 depending on hotel choice. Budget pick: Tent Capi Playa (~CHF 1,000 total). Mid-range: JS Palma Stay (~CHF 1,800).
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 3: RENTAL CARS -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="cars">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">03 / Rental Cars</p>
+      <h2 class="section-title">Getting around the islands</h2>
+    </div>
+    <div class="split">
+
+      <div class="card ibiza">
+        <div class="card-island">Ibiza</div>
+        <div class="card-location">Small island — 45 min north to south</div>
+
+        <div class="data-row">
+          <span class="data-label">Small car (e.g. Fiat 500)</span>
+          <span class="data-value">
+            <span class="highlight">CHF 350–500</span>
+            <small>10 days · July peak</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Medium car (e.g. Seat Ibiza)</span>
+          <span class="data-value">
+            <span class="highlight">CHF 500–700</span>
+            <small>10 days · July peak</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Providers</span>
+          <span class="data-value">
+            <small>SIXT, Europcar, Hertz, Goldcar, OK Rent a Car</small>
+          </span>
+        </div>
+
+        <div style="margin-top:16px; padding:14px; background:var(--ibiza-light); border-radius:var(--radius-sm); font-size:0.82rem; color:var(--ink-soft);">
+          <strong>Warning:</strong> July is 87% more expensive than low season. Book 4–8 weeks early. Small car perfectly adequate — the island is tiny. Budget ~CHF 400 for 10 days (small car).
+        </div>
+      </div>
+
+      <div class="card mallorca">
+        <div class="card-island">Mallorca</div>
+        <div class="card-location">Larger island — car essential for day trips</div>
+
+        <div class="data-row">
+          <span class="data-label">Small car (e.g. Fiat 500)</span>
+          <span class="data-value">
+            <span class="highlight">CHF 250–400</span>
+            <small>10 days · July peak</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Medium car (e.g. Seat Leon)</span>
+          <span class="data-value">
+            <span class="highlight">CHF 350–550</span>
+            <small>10 days · July peak</small>
+          </span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Providers</span>
+          <span class="data-value">
+            <small>SIXT, Europcar, Hertz, Goldcar, Record Go, Centauro</small>
+          </span>
+        </div>
+
+        <div style="margin-top:16px; padding:14px; background:var(--mallorca-light); border-radius:var(--radius-sm); font-size:0.82rem; color:var(--ink-soft);">
+          <strong>Tip:</strong> Generally cheaper than Ibiza. Book 4–6 months ahead for best rates. A medium car is recommended — you'll want comfort for Tramuntana mountain roads. Budget ~CHF 350 for 10 days (small car).
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 4: TOTAL COST -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="cost">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">04 / Budget</p>
+      <h2 class="section-title">Total cost comparison</h2>
+    </div>
+
+    <div class="card" style="max-width:860px; margin:0 auto;">
+      <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:20px; text-align:center;">Estimated total for 2 people, 10 nights — mid-range scenario. All prices in CHF.</p>
+
+      <table class="cost-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th style="color:var(--ibiza);">Ibiza</th>
+            <th style="color:var(--mallorca);">Mallorca</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Flights (2 pax, round trip)</td>
+            <td class="ibiza-col">380–500</td>
+            <td class="mallorca-col">280–400</td>
+          </tr>
+          <tr>
+            <td>Hotel (10 nights, double room)</td>
+            <td class="ibiza-col">1,500–2,200</td>
+            <td class="mallorca-col">1,200–1,900</td>
+          </tr>
+          <tr>
+            <td>Rental car (10 days, small-medium)</td>
+            <td class="ibiza-col">400–600</td>
+            <td class="mallorca-col">300–450</td>
+          </tr>
+          <tr>
+            <td>Fuel (10 days)</td>
+            <td class="ibiza-col">40–60</td>
+            <td class="mallorca-col">60–90</td>
+          </tr>
+          <tr>
+            <td>Food & drinks (2 pax, 10 days)</td>
+            <td class="ibiza-col">800–1,200</td>
+            <td class="mallorca-col">600–1,000</td>
+          </tr>
+          <tr>
+            <td>Activities & excursions</td>
+            <td class="ibiza-col">150–300</td>
+            <td class="mallorca-col">150–300</td>
+          </tr>
+          <tr class="total">
+            <td><strong>Total (2 people)</strong></td>
+            <td class="ibiza-col"><strong>3,270–4,860</strong></td>
+            <td class="mallorca-col"><strong>2,590–4,140</strong></td>
+          </tr>
+          <tr class="total" style="border-top:none;">
+            <td><strong>Per person</strong></td>
+            <td class="ibiza-col"><strong>1,635–2,430</strong></td>
+            <td class="mallorca-col"><strong>1,295–2,070</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div style="padding:16px; background:var(--ibiza-light); border-radius:var(--radius-sm); text-align:center;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--ibiza); font-weight:600; margin-bottom:4px;">Ibiza budget fit</div>
+          <div style="font-size:0.88rem; color:var(--ink-soft);">Tight at 1k pp — comfortable at 1.5–2k pp</div>
+        </div>
+        <div style="padding:16px; background:var(--mallorca-light); border-radius:var(--radius-sm); text-align:center;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--mallorca); font-weight:600; margin-bottom:4px;">Mallorca budget fit</div>
+          <div style="font-size:0.88rem; color:var(--ink-soft);">Doable at 1.3k pp — comfortable at 1.5–2k pp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 5: ACTIVITIES -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="activities">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">05 / Things to Do</p>
+      <h2 class="section-title">Activities & sightseeing</h2>
+    </div>
+    <div class="split">
+
+      <div class="card ibiza">
+        <div class="card-island">Ibiza</div>
+        <div class="card-location">Beyond the clubs — culture, coves & sunsets</div>
+
+        <ol class="activity-list">
+          <li>
+            <div>
+              <div class="activity-name">Dalt Vila (UNESCO Old Town)</div>
+              <div class="activity-desc">Walk the cobbled streets of Ibiza Town's 16th-century walled fortress. Cathedral, panoramic views, artisan shops. Free to explore — magical at sunset.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Formentera Day Trip</div>
+              <div class="activity-desc">30-min ferry from Ibiza port. Crystal-clear Caribbean-style beaches (Ses Illetes), rent bikes, explore the lighthouse. Ferry ~CHF 25 RT.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Cala Comte Sunset</div>
+              <div class="activity-desc">Ibiza's most famous sunset spot. Turquoise layered waters, rocky islets, beach bars. Arrive by 5 PM in summer to get a spot.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Benirràs Sunday Drums</div>
+              <div class="activity-desc">Every Sunday, drummers gather on this pebbly northern beach for a legendary sunset ceremony. Bohemian Ibiza at its best.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Santa Gertrudis Village</div>
+              <div class="activity-desc">Charming whitewashed village in the center. Pedestrian streets, excellent restaurants (Bar Costa's bocadillos are legendary), independent boutiques, art galleries.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Es Vedrà Viewpoints</div>
+              <div class="activity-desc">The dramatic 400m rock island off the SW coast. Best views from the clifftop mirador near Cala d'Hort. Mystical, photogenic, unforgettable.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Hippy Markets</div>
+              <div class="activity-desc">Las Dalias market (Saturdays, San Carlos) and Punta Arabí (Wednesdays, Es Canar) — handmade jewelry, leather goods, bohemian fashion, live music.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Kayaking & Snorkeling</div>
+              <div class="activity-desc">Explore hidden sea caves and coves by kayak. Top spots: Cala Xarraca, Cala Salada. Guided tours from ~CHF 40 pp. Crystal-clear waters ideal for snorkeling.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Santa Eulalia Promenade & Marina</div>
+              <div class="activity-desc">Evening stroll along the illuminated waterfront. Yacht-filled marina, "Restaurant Street" (Calle San Vicente), live music at cocktail bars.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Northern Cove Exploration</div>
+              <div class="activity-desc">Drive the quiet north: Portinatx, Cala Xuclar, Cala d'en Serra. Pine-forest paths, empty turquoise coves, authentic chiringuitos. The secret Ibiza.</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="card mallorca">
+        <div class="card-island">Mallorca</div>
+        <div class="card-location">Mountains, medieval towns & Mediterranean coves</div>
+
+        <ol class="activity-list">
+          <li>
+            <div>
+              <div class="activity-name">Palma Old Town & Cathedral</div>
+              <div class="activity-desc">La Seu cathedral (Gothic masterpiece with Gaudí-designed interior), Arab Baths, La Lonja, Royal Palace of Almudaina. Walkable, full day of culture.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Sóller Train & Tram</div>
+              <div class="activity-desc">Ride the 1912 wooden train through 13 tunnels into the Tramuntana mountains. Continue by tram to Port de Sóller's horseshoe bay. ~CHF 25 RT.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Valldemossa Village</div>
+              <div class="activity-desc">Stone houses cascading down mountain ridges. Famous for Chopin's winter residency. The Royal Charterhouse, art galleries, coca de patata pastries.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Serra de Tramuntana Drives</div>
+              <div class="activity-desc">UNESCO World Heritage mountain range. Dramatic cliff roads, Sa Calobra hairpins, Cala Tuent beach. Stop at Son Marroig for sunset views.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Caves of Drach (Porto Cristo)</div>
+              <div class="activity-desc">Underground lake with classical music concert played from boats. Stalactites, dramatic lighting. One of Mallorca's most visited attractions. ~CHF 16 pp.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Es Trenc Beach</div>
+              <div class="activity-desc">4-mile natural beach in southern Mallorca — soft white sand, turquoise shallows, pine-tree shade. Feels like the Caribbean. Minimal development.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Deià & Robert Graves Museum</div>
+              <div class="activity-desc">Enchanting artists' village on the Tramuntana coast. The English poet's former home is a museum. Cala Deià is a pebble beach with excellent fish restaurants.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Cap de Formentor</div>
+              <div class="activity-desc">Drive to Mallorca's northernmost point. Dramatic cliffs, lighthouse, breathtaking panoramas. Stop at Platja de Formentor — pine-fringed turquoise bay.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Santa Catalina Food Scene</div>
+              <div class="activity-desc">Palma's hippest neighborhood. Mercat de Santa Catalina (fresh produce, tapas stalls), rooftop cocktail bars, international restaurants. Evening hotspot.</div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <div class="activity-name">Alcúdia Old Town & Beach</div>
+              <div class="activity-desc">Medieval walled town in the north with Roman ruins. Adjacent Playa de Muro — 6 km of shallow, family-friendly sand. Tuesday & Sunday markets.</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 6: AREAS TO STAY -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="areas">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">06 / Where to Stay</p>
+      <h2 class="section-title">Best areas for your trip profile</h2>
+    </div>
+    <div class="split">
+
+      <div class="card ibiza">
+        <div class="card-island">Ibiza</div>
+        <div class="card-location">Avoid San Antonio — here's where to go instead</div>
+
+        <div class="area-card">
+          <div class="area-name">Santa Eulalia del Río</div>
+          <div class="area-tag">Top recommendation</div>
+          <div class="area-desc">Ibiza's most relaxed resort town. Beautiful marina promenade, "Restaurant Street" with live music evenings, upscale boutiques, Wednesday market. Everything walkable. A real town with supermarkets, pharmacies, and local life — not just tourism. Perfect base for exploring the north.</div>
+        </div>
+
+        <div class="area-card">
+          <div class="area-name">Ibiza Town (Marina/La Marina)</div>
+          <div class="area-tag">Also excellent</div>
+          <div class="area-desc">The port area below Dalt Vila has elegant restaurants, cocktail bars with harbour views, and a buzzy (but not clubby) evening atmosphere. More cosmopolitan than Santa Eulalia, with direct ferry access to Formentera. Avoid streets near Pacha/clubs if you want quiet nights.</div>
+        </div>
+
+        <div class="area-card">
+          <div class="area-name">Santa Gertrudis</div>
+          <div class="area-tag">Rural alternative</div>
+          <div class="area-desc">If you want a countryside base with excellent dining. Tiny whitewashed village in the island's center — 15 min drive to any coast. Top restaurants, art galleries, very peaceful. Less evening atmosphere but ultra-charming.</div>
+        </div>
+      </div>
+
+      <div class="card mallorca">
+        <div class="card-island">Mallorca</div>
+        <div class="card-location">A real city plus coastal charm</div>
+
+        <div class="area-card">
+          <div class="area-name">Palma — Santa Catalina</div>
+          <div class="area-tag">Top recommendation</div>
+          <div class="area-desc">Palma's trendiest neighborhood. Former fishermen's quarter now packed with excellent restaurants, rooftop bars, market hall, independent shops. Walkable to the Old Town and harbour. Lively evenings without being party-focused. Feels like Barcelona's Gràcia.</div>
+        </div>
+
+        <div class="area-card">
+          <div class="area-name">Palma — Old Town (La Lonja/Born)</div>
+          <div class="area-tag">Also excellent</div>
+          <div class="area-desc">The historic center around La Lonja and Passeig des Born. Boutique hotels in converted palaces, the cathedral lit up at night, tapas bars in narrow streets. Most cultural and atmospheric area. Everything you need within 5 min walk.</div>
+        </div>
+
+        <div class="area-card">
+          <div class="area-name">Port de Sóller</div>
+          <div class="area-tag">Coastal alternative</div>
+          <div class="area-desc">If you prefer a smaller town with mountain backdrop. Horseshoe bay with promenade restaurants, the historic tram, and easy access to Tramuntana hiking. Less urban nightlife but stunning setting and good dining. 30 min from Palma.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 7: PROS & CONS -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="proscons">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">07 / Pros & Cons</p>
+      <h2 class="section-title">For your specific trip profile</h2>
+    </div>
+    <div class="split">
+
+      <div class="card ibiza">
+        <div class="card-island">Ibiza</div>
+        <div class="card-location">The bohemian Mediterranean gem</div>
+
+        <div class="proscons-grid">
+          <div class="proscon-item pro">
+            <div class="proscon-icon">+</div>
+            <div>Smaller island = you can see everything in 10 days. No wasted driving time.</div>
+          </div>
+          <div class="proscon-item pro">
+            <div class="proscon-icon">+</div>
+            <div>Stunning hidden coves with crystal-clear water. Some of the Med's most beautiful small beaches.</div>
+          </div>
+          <div class="proscon-item pro">
+            <div class="proscon-icon">+</div>
+            <div>Unique bohemian/hippie culture you won't find elsewhere. Markets, sunset drums, artistic villages.</div>
+          </div>
+          <div class="proscon-item pro">
+            <div class="proscon-icon">+</div>
+            <div>Easy day trip to Formentera — essentially two islands in one vacation.</div>
+          </div>
+          <div class="proscon-item pro">
+            <div class="proscon-icon">+</div>
+            <div>Santa Eulalia is genuinely relaxed with lovely evening atmosphere along the marina.</div>
+          </div>
+          <div class="proscon-item con">
+            <div class="proscon-icon">–</div>
+            <div>More expensive across the board — hotels, food, and car rentals cost 15–25% more than Mallorca.</div>
+          </div>
+          <div class="proscon-item con">
+            <div class="proscon-icon">–</div>
+            <div>Fewer flight options from Zurich and higher flight prices.</div>
+          </div>
+          <div class="proscon-item con">
+            <div class="proscon-icon">–</div>
+            <div>Less variety in landscapes — no mountains, no dramatic terrain changes. Mostly flat with pine forests.</div>
+          </div>
+          <div class="proscon-item con">
+            <div class="proscon-icon">–</div>
+            <div>Party reputation can mean crowded beaches and inflated prices in certain areas during July.</div>
+          </div>
+          <div class="proscon-item con">
+            <div class="proscon-icon">–</div>
+            <div>10 days might feel long — you'll have covered most of the island by day 6–7.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mallorca">
+        <div class="card-island">Mallorca</div>
+        <div class="card-location">The all-rounder with mountain drama</div>
+
+        <div class="proscons-grid">
+          <div class="proscon-item pro">
+            <div class="proscon-icon">+</div>
+            <div>Significantly better value — cheaper flights, hotels, car rental and dining.</div>
+          </div>
+          <div class="proscon-item pro">
+            <div class="proscon-icon">+</div>
+            <div>Huge variety: mountains, caves, medieval towns, long sandy beaches, dramatic cliffs. 10 days won't be enough.</div>
+          </div>
+          <div class="proscon-item pro">
+            <div class="proscon-icon">+</div>
+            <div>Palma is a real city — excellent restaurants, rooftop bars, cathedral, shopping, culture. Great evening atmosphere.</div>
+          </div>
+          <div class="proscon-item pro">
+            <div class="proscon-icon">+</div>
+            <div>Many more direct flights from Zurich (25+ per week with SWISS alone). Easy scheduling.</div>
+          </div>
+          <div class="proscon-item pro">
+            <div class="proscon-icon">+</div>
+            <div>Serra de Tramuntana (UNESCO) is spectacular — hiking, scenic drives, charming mountain villages.</div>
+          </div>
+          <div class="proscon-item pro">
+            <div class="proscon-icon">+</div>
+            <div>Perfect for 10 days — diverse enough to keep every day fresh with different day trips.</div>
+          </div>
+          <div class="proscon-item con">
+            <div class="proscon-icon">–</div>
+            <div>Larger island means more driving time between attractions (up to 1.5 hrs for far points).</div>
+          </div>
+          <div class="proscon-item con">
+            <div class="proscon-icon">–</div>
+            <div>Some beach areas (Magaluf, El Arenal) are touristy party zones — need to choose location carefully.</div>
+          </div>
+          <div class="proscon-item con">
+            <div class="proscon-icon">–</div>
+            <div>Beaches are generally bigger but may feel less exclusive than Ibiza's intimate coves.</div>
+          </div>
+          <div class="proscon-item con">
+            <div class="proscon-icon">–</div>
+            <div>Less "unique" feel — Mallorca is more conventionally touristy. Misses Ibiza's bohemian magic.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 8: VERDICT -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="verdict">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">08 / Verdict</p>
+      <h2 class="section-title">Which island for you?</h2>
+    </div>
+
+    <div class="verdict-card">
+      <h3>For your profile, <span style="color:var(--mallorca);">Mallorca</span> is the stronger match.</h3>
+      <p>With a 1–2k CHF per person budget, Mallorca gives you more for your money while fitting every requirement: direct flights from Zurich with far more scheduling flexibility, hotels with pools at better rates, and Palma as a genuine city with evening atmosphere that doesn't revolve around clubbing. The island's diversity — Tramuntana mountains, medieval villages, caves, long beaches, and a cosmopolitan capital — fills 10 days perfectly without repeating yourself. <br><br>That said, <strong style="color:var(--ibiza);">Ibiza</strong> is the pick if you value intimate coves, bohemian charm, and a more unique atmosphere over variety and value. If you can stretch to CHF 2k pp, Ibiza's non-party side (Santa Eulalia, the north, Formentera day trip) is magical — just know you might feel you've covered the island by day 7.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Research compiled May 2026 · Prices are estimates based on current availability and may vary · All prices in CHF</p>
+</footer>
+
+<script>
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Active nav tracking
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      const tab = document.querySelector(`.nav-tab[onclick*="${entry.target.id}"]`);
+      if (tab) tab.classList.add('active');
+    }
+  });
+}, { rootMargin: '-80px 0px -60% 0px' });
+
+document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
